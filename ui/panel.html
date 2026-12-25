@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'">
+<title>Prospecting Overlay</title><link rel="stylesheet" href="panel.css"></head>
+<body><main>
+<header><div><h1>Prospecting</h1><p class="muted">Minimap overlay</p></div><span id="status-dot" class="dot" title="Connection status"></span></header>
+<section class="card">
+  <div class="heading"><h2>Connection</h2><span id="status" class="status">Not connected</span></div>
+  <div class="fields connection"><label>Character<input id="character" placeholder="Character name" maxlength="100"></label>
+  <label>Region (optional)<input id="region" placeholder="Auto" inputmode="numeric" maxlength="5"></label></div>
+  <div class="buttons"><button id="connect" class="primary">Connect</button><button id="demo">Demo</button><button id="stop">Disconnect</button></div>
+  <p id="detail" class="detail" hidden></p>
+</section>
+<section class="card tracker">
+  <div class="heading"><h2>Current target</h2><span id="step" class="status">—</span></div>
+  <div class="tracker-body"><div class="map-preview"><canvas id="preview" aria-label="Preview of target marker"></canvas></div>
+    <div class="metrics"><label class="metric">Clue distance<strong id="distance">—</strong><small>small hex tiles</small></label>
+      <label class="metric">Target world X / Z<strong id="target">—</strong></label>
+      <p id="note" class="muted">Start prospecting to receive a reading.</p>
+    </div>
+  </div>
+  <div id="demo-controls" class="buttons demo-controls" hidden><span class="muted">Move demo player:</span><button data-move="0,15" title="North">↑</button><button data-move="-15,0" title="West">←</button><button data-move="15,0" title="East">→</button><button data-move="0,-15" title="South">↓</button><button id="demo-next">Next step</button></div>
+</section>
+<section class="card">
+  <div class="heading"><h2>Overlay</h2><label class="toggle"><input id="visible" type="checkbox"> Show</label></div>
+  <label class="toggle guide"><input id="border" type="checkbox"> Show calibration guides</label>
+  <div class="screen-row"><label>Display<select id="display"></select></label><button id="preset">Top right</button></div>
+  <div class="fields four"><label>Left (X)<input id="x" type="number" step="1"></label><label>Top (Y)<input id="y" type="number" step="1"></label><label>Width<input id="width" type="number" min="80" max="1600" step="1"></label><label>Height<input id="height" type="number" min="80" max="1600" step="1"></label></div>
+  <button id="cursor" class="full">Center on cursor in 3 seconds</button>
+  <p class="muted small">Move the cursor to your minimap center after clicking. Adjust the size until the guide fits your map. With guides enabled, drag the overlay to move it or drag its edges and corners to resize. Turn guides off to restore click-through.</p>
+</section>
+<section class="card">
+  <div class="heading"><h2>Map calibration</h2><button class="quiet" id="reset">Reset</button></div>
+  <div class="fields two"><label>World units across minimap<select id="worldUnitsAcross"><option value="500">500</option><option value="1000">1000</option><option value="1500">1500</option><option value="2000">2000</option><option value="2500">2500</option><option value="3000">3000</option></select></label><label>Search circle color<select id="circleColor"></select></label><label>Final crosshair color<select id="crosshairColor"></select></label><label>Map shape<select id="shape"><option value="circle">Round / oval</option><option value="rectangle">Rectangle</option></select></label><label class="check-label"><input id="flipZ" type="checkbox"> Flip vertical axis</label></div>
+  <p class="muted small">Match your game minimap’s full world-coordinate width. The search circle scales with the selected zoom. Hide guides when aligned.</p>
+</section>
+<footer><span>Read-only · no automated inputs</span><span id="hotkey">Ctrl+Shift+O · toggle overlay</span></footer>
+</main><script src="motion.js"></script><script src="projection.js"></script><script src="panel.js"></script></body></html>

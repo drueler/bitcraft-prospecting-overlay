@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+dist-*/
+out/
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.pfx
+*.p12
+.DS_Store
+Thumbs.db
+overlay-settings.json
+node_modules/

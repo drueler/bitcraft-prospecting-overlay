@@ -1,0 +1,37 @@
+{
+  "name": "bitcraft-prospecting-overlay",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Read-only desktop prospecting overlay",
+  "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.*",
+    "cli": "node src/index.ts",
+    "demo": "node src/index.ts --demo",
+    "build:backend": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node24 --outfile=build/backend.cjs",
+    "prestart": "npm run build:backend",
+    "prepack:dir": "npm run build:backend",
+    "pack:dir": "electron-builder --dir --publish never",
+    "predist": "npm run build:backend",
+    "dist": "electron-builder --publish never",
+    "dist:win": "npm run dist -- --win --x64",
+    "dist:mac": "npm run dist -- --mac --x64 --arm64",
+    "dist:linux": "npm run dist -- --linux --x64",
+    "preself-test": "npm run build:backend",
+    "self-test": "electron . --backend-self-test"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1",
+    "esbuild": "0.28.2"
+  },
+  "type": "module",
+  "productName": "BitCraft Prospecting Overlay",
+  "author": "BitCraft Prospecting Overlay contributors",
+  "license": "MIT",
+  "desktopName": "bitcraft-prospecting-overlay.desktop"
+}

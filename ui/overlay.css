@@ -1,0 +1,11 @@
+html,body{width:100%;height:100%;margin:0;padding:0;background:transparent;overflow:hidden;pointer-events:none;user-select:none}canvas{display:block;width:100%;height:100%}
+#editor{position:absolute;inset:0;cursor:move;touch-action:none;pointer-events:auto;background:rgba(32,70,67,.08);box-sizing:border-box;border:1px solid rgba(104,239,214,.65)}
+#editor[hidden]{display:none}
+html.editing,html.editing body{pointer-events:auto}
+.resize{position:absolute;pointer-events:auto}
+.resize.n,.resize.s{height:10px;left:12px;right:12px;cursor:ns-resize}
+.resize.w,.resize.e{width:10px;top:12px;bottom:12px;cursor:ew-resize}
+.resize.n{top:0}.resize.s{bottom:0}.resize.w{left:0}.resize.e{right:0}
+.resize.corner{width:14px;height:14px;background:#68efd6;border:2px solid #14231f;box-sizing:border-box;border-radius:3px}
+.nw{top:0;left:0;cursor:nwse-resize}.ne{top:0;right:0;cursor:nesw-resize}
+.sw{bottom:0;left:0;cursor:nesw-resize}.se{bottom:0;right:0;cursor:nwse-resize}

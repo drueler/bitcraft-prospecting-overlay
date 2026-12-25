@@ -1,0 +1,31 @@
+appId: io.github.bitcraftprospecting.overlay
+productName: BitCraft Prospecting Overlay
+directories:
+  buildResources: assets
+  output: dist
+asar: true
+files:
+  - desktop/**/*
+  - ui/**/*
+  - assets/icon.png
+  - package.json
+  - LICENSE
+extraResources:
+  - from: build/backend.cjs
+    to: backend.cjs
+artifactName: BitCraft-Prospecting-Overlay-${version}-${os}-${arch}.${ext}
+win:
+  icon: assets/icon.ico
+  target: portable
+mac:
+  icon: assets/icon.icns
+  category: public.app-category.utilities
+  identity: "-"
+  hardenedRuntime: false
+  notarize: false
+  target: dmg
+linux:
+  syncDesktopName: true
+  icon: assets/icon.png
+  category: Utility
+  target: AppImage
