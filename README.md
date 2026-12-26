@@ -4,6 +4,8 @@ An unofficial, read-only desktop companion for BitCraft Online. Display an
 estimated prospecting search area or final target directly over your in-game
 minimap using the public BitCraftSync relay.
 
+![In-Game](screenshots/in-game.png)
+
 ## Download
 
 [Download the latest release](../../releases/latest)
