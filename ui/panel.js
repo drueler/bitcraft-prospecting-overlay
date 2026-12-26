@@ -3,7 +3,7 @@ let last=null, screenKey="", cursorTimer=null,previewFrame=0;
 const motion=new MarkerMotion();
 const numeric=["worldUnitsAcross"];
 const boundsKeys=["x","y","width","height"];
-function sync(id,value){const el=$(id);if(document.activeElement===el&&el.tagName!=="SELECT")return;if(el.type==="checkbox")el.checked=!!value;else el.value=String(value??"");}
+function sync(id,value){const el=$(id);if(document.activeElement===el&&el.tagName!=="SELECT"&&el.type!=="checkbox")return;if(el.type==="checkbox")el.checked=!!value;else el.value=String(value??"");}
 function action(name,value){return window.desktop.action(name,value).then(render).catch(showError);}
 function update(patch){return window.desktop.update(patch).then(render).catch(showError);}
 function showError(e){$("detail").hidden=false;$("detail").textContent=String(e.message||e);}

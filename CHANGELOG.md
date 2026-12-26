@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6
+
+- Ensure the calibration checkbox reflects the first-run enabled default, while preserving saved preferences.
+- Add a hover and keyboard-focus tooltip for all six minimap zoom presets.
+
 ## 0.1.5 — First public-release candidate
 
 - Bundle the relay backend and run it using Electron's Node.js runtime.

@@ -5,6 +5,7 @@ const closestWidth = value => minimapWidths.reduce((best, width) =>
 const defaultSettings = {
   character: "", region: "", worldUnitsAcross: 500, flipZ: false,
   circleColor: "Mint", crosshairColor: "Mint",
+  // Show editable calibration guides on first launch; saved choices override this.
   shape: "circle", border: true, visible: true,
   bounds: { x: 0, y: 0, width: 280, height: 280 }
 };

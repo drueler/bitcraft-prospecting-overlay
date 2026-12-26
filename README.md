@@ -4,8 +4,6 @@ An unofficial, read-only desktop companion for BitCraft Online. Display an
 estimated prospecting search area or final target directly over your in-game
 minimap using the public BitCraftSync relay.
 
-![In-Game](screenshots/in-game.png)
-
 ## Download
 
 [Download the latest release](../../releases/latest)
@@ -38,10 +36,11 @@ some desktop compositors can prevent always-on-top overlays.
 1. Start the app and run BitCraft in **windowed or borderless windowed mode**.
 2. In the controller, click **Demo** to test the overlay. Use the arrow buttons
    and **Next step** to test movement and the final-step crosshair.
-3. Enable **Show calibration guides**. Drag the overlay over the minimap and
+3. **Show calibration guides** is enabled on first launch. Drag the overlay over the minimap and
    drag any edge or corner to resize it; alternatively use the numeric bounds.
 4. Under **Map calibration**, match **World units across minimap** to the
-   game's minimap width (500, 1000, 1500, 2000, 2500 or 3000). Keep the minimap
+   game's minimap zoom. Hover over the label for the scroll mapping: 500 is
+   fully zoomed in, and each scroll out adds 500 units (up to 3000). Keep the minimap
    north-up and fixed at the same zoom. Select colors and flip the vertical
    axis if required.
 5. Enter your exact character name and press **Connect**. Leave the region
@@ -119,8 +118,8 @@ builds before publishing. Pushing a tag matching the version in package.json
 starts the release workflow:
 
 ```sh
-git tag v0.1.5
-git push origin v0.1.5
+git tag v0.1.6
+git push origin v0.1.6
 ```
 
 GitHub Actions builds all four platform/architecture combinations, runs tests

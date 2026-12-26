@@ -160,3 +160,20 @@ test("legacy offsets and rotation are discarded while other calibration survives
   const p=project({x:30,z:20},300,280,settings);
   assert.equal(p.rawX,156);assert.equal(p.rawY,144);
 });
+
+test("calibration guides are enabled by default but preserve an explicit saved choice",()=>{
+  assert.equal(defaultSettings.border,true);
+  assert.equal(sanitize({}).border,true);
+  assert.equal(sanitize({border:false}).border,false);
+  const disabled=sanitize({border:false});
+  assert.equal(sanitize({worldUnitsAcross:1000},disabled).border,false);
+});
+test("panel shows initial calibration checkbox and all six zoom tooltip mappings",()=>{
+  const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"../ui/panel.html"),"utf8");
+  assert.match(html,/<input id="border" type="checkbox" checked>/);
+  assert.match(html,/id="zoom-help"[^>]*role="tooltip"/);
+  assert.match(html,/500 = Scrolled all the way in/);
+  for(let scroll=1;scroll<=5;scroll++) {
+    assert.ok(html.includes(`${500*(scroll+1)} = ${scroll} scroll${scroll===1?"":"s"} out`));
+  }
+});

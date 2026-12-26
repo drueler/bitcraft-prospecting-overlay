@@ -23,7 +23,7 @@
 </section>
 <section class="card">
   <div class="heading"><h2>Overlay</h2><label class="toggle"><input id="visible" type="checkbox"> Show</label></div>
-  <label class="toggle guide"><input id="border" type="checkbox"> Show calibration guides</label>
+  <label class="toggle guide"><input id="border" type="checkbox" checked> Show calibration guides</label>
   <div class="screen-row"><label>Display<select id="display"></select></label><button id="preset">Top right</button></div>
   <div class="fields four"><label>Left (X)<input id="x" type="number" step="1"></label><label>Top (Y)<input id="y" type="number" step="1"></label><label>Width<input id="width" type="number" min="80" max="1600" step="1"></label><label>Height<input id="height" type="number" min="80" max="1600" step="1"></label></div>
   <button id="cursor" class="full">Center on cursor in 3 seconds</button>
@@ -31,7 +31,7 @@
 </section>
 <section class="card">
   <div class="heading"><h2>Map calibration</h2><button class="quiet" id="reset">Reset</button></div>
-  <div class="fields two"><label>World units across minimap<select id="worldUnitsAcross"><option value="500">500</option><option value="1000">1000</option><option value="1500">1500</option><option value="2000">2000</option><option value="2500">2500</option><option value="3000">3000</option></select></label><label>Search circle color<select id="circleColor"></select></label><label>Final crosshair color<select id="crosshairColor"></select></label><label>Map shape<select id="shape"><option value="circle">Round / oval</option><option value="rectangle">Rectangle</option></select></label><label class="check-label"><input id="flipZ" type="checkbox"> Flip vertical axis</label></div>
+  <div class="fields two"><label><span class="zoom-label" tabindex="0" aria-describedby="zoom-help">World units across minimap <span class="help-icon" aria-hidden="true">ⓘ</span><span id="zoom-help" class="zoom-tooltip" role="tooltip">500 = Scrolled all the way in<br>1000 = 1 scroll out<br>1500 = 2 scrolls out<br>2000 = 3 scrolls out<br>2500 = 4 scrolls out<br>3000 = 5 scrolls out</span></span><select id="worldUnitsAcross" aria-describedby="zoom-help"><option value="500">500</option><option value="1000">1000</option><option value="1500">1500</option><option value="2000">2000</option><option value="2500">2500</option><option value="3000">3000</option></select></label><label>Search circle color<select id="circleColor"></select></label><label>Final crosshair color<select id="crosshairColor"></select></label><label>Map shape<select id="shape"><option value="circle">Round / oval</option><option value="rectangle">Rectangle</option></select></label><label class="check-label"><input id="flipZ" type="checkbox"> Flip vertical axis</label></div>
   <p class="muted small">Match your game minimap’s full world-coordinate width. The search circle scales with the selected zoom. Hide guides when aligned.</p>
 </section>
 <footer><span>Read-only · no automated inputs</span><span id="hotkey">Ctrl+Shift+O · toggle overlay</span></footer>
