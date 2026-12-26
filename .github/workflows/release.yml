@@ -24,10 +24,6 @@ jobs:
             os: macos-15-intel
             flags: --mac --x64
             extension: dmg
-          - name: macos-arm64
-            os: macos-15
-            flags: --mac --arm64
-            extension: dmg
           - name: linux-x64
             os: ubuntu-24.04
             flags: --linux --x64
